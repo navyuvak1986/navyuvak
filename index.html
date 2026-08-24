@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="mr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes" />
+    <title>नवयुवक गणेश तरुण मंडळ, सांगोला</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+           ROOT VARIABLES – ACCENT ORANGE ON WHITE
+           ============================================================ */
+        :root {
+            --orange-deep: #BF360C;
+            --orange-primary: #E65100;
+            --orange-medium: #F57C00;
+            --orange-light: #FFA726;
+            --orange-pale: #FFF3E0;
+            --orange-glow: rgba(230, 81, 0, 0.15);
+            --white: #FFFFFF;
+            --cream: #FEFCF8;
+            --off-white: #FAF8F5;
+            --gold: #F9A825;
+            --text-dark: #2D1A0A;
+            --text-muted: #6B5A4A;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.10);
+            --transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-light: #EFE8E0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            animation: pageFadeIn 0.9s ease forwards;
+        }
+
+        @keyframes pageFadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.98) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes navbarSlideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heroContentRise {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeInUpStagger {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            animation: navbarSlideDown 0.8s ease forwards;
+        }
+        .hero-content {
+            animation: heroContentRise 1s ease 0.2s forwards;
+            opacity: 0;
+        }
+        .hero-badge {
+            animation: fadeInUpStagger 0.7s ease forwards;
+            opacity: 0;
+        }
+        .hero-badge:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+        .hero-badge:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+        .hero-badge:nth-child(3) {
+            animation-delay: 0.8s;
+        }
+        .hero .tagline {
+            animation: fadeInUpStagger 0.7s ease 0.3s forwards;
+            opacity: 0;
+        }
+        .hero .btn-orange-primary,
+        .hero .btn-outline-orange {
+            animation: fadeInUpStagger 0.7s ease 0.5s forwards;
+            opacity: 0;
+        }
+
+        .navbar {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+            padding: 6px 0;
+        }
+        .navbar-brand {
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .navbar-brand::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--orange-primary);
+            transition: width 0.4s ease;
+        }
+        .navbar-brand:hover::after {
+            width: 100%;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--orange-primary);
+            transition: all 0.35s ease;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+        .nav-link:hover::before {
+            width: 40%;
+        }
+        .nav-link.active::before {
+            width: 40%;
+        }
+        .nav-link:hover {
+            transform: translateY(-2px);
+            color: var(--orange-primary) !important;
+            background: var(--orange-pale);
+        }
+        .navbar-toggler {
+            transition: transform 0.3s ease;
+        }
+        .navbar-toggler:hover {
+            transform: rotate(90deg);
+        }
+        .lang-toggle {
+            transition: all 0.35s ease;
+        }
+        .lang-toggle:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 4px 16px var(--orange-glow);
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-badge {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: default;
+        }
+        .hero-badge:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: var(--orange-primary);
+            box-shadow: 0 12px 40px var(--orange-glow);
+        }
+        .hero-badge .number {
+            transition: all 0.3s ease;
+        }
+        .hero-badge:hover .number {
+            color: var(--orange-deep);
+            transform: scale(1.05);
+        }
+
+        .btn-orange-primary {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-orange-primary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 16px 48px var(--orange-glow);
+        }
+        .btn-outline-orange {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-outline-orange:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 40px var(--orange-glow);
+        }
+        .card-premium {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-premium:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--orange-primary);
+            font-size: 2rem;
+            animation: bounceDown 2s ease infinite;
+            opacity: 0.5;
+            z-index: 2;
+            cursor: pointer;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateX(-50%) translateY(12px);
+                opacity: 1;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--cream);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--orange-primary);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--orange-deep);
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.92) !important;
+            backdrop-filter: blur(16px);
+            padding: 10px 0;
+            border-bottom: 2px solid var(--orange-pale);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .navbar-brand {
+            color: var(--orange-primary) !important;
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.35rem;
+            letter-spacing: 0.5px;
+            transition: all 0.4s ease;
+        }
+        .navbar-brand i {
+            color: var(--orange-primary);
+            margin-right: 8px;
+        }
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin: 0 4px;
+            padding: 8px 14px !important;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .navbar-toggler {
+            border-color: var(--orange-pale);
+            padding: 6px 10px;
+            transition: transform 0.3s ease;
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23E65100' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+        .lang-toggle {
+            background: var(--orange-pale);
+            border: 1px solid var(--orange-light);
+            color: var(--orange-primary);
+            border-radius: 30px;
+            padding: 4px 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero {
+            min-height: 92vh;
+            background: linear-gradient(160deg, #FFFFFF 0%, #FFF8F0 40%, #FFEFE0 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 130px 0 70px;
+            position: relative;
+            overflow: hidden;
+            scroll-margin-top: 70px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230, 81, 0, 0.04) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 124, 0, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        @keyframes floatGanesh {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(4deg);
+            }
+        }
+        .hero-ganesh-symbol {
+            font-size: 4.5rem;
+            color: var(--orange-primary);
+            display: block;
+            margin-bottom: 10px;
+            animation: floatGanesh 3s ease-in-out infinite;
+            text-shadow: 0 0 40px var(--orange-glow);
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            color: var(--orange-medium);
+            margin-bottom: 4px;
+            font-family: 'Playfair Display', serif;
+            text-transform: uppercase;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.6rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+        .hero h1 .highlight {
+            color: var(--orange-primary);
+            position: relative;
+        }
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--orange-pale);
+            border-radius: 4px;
+            z-index: -1;
+        }
+        .hero .tagline {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 32px;
+        }
+        .hero .tagline span {
+            display: inline-block;
+            margin: 0 10px;
+            color: var(--orange-light);
+        }
+
+        .btn-orange-primary {
+            background: linear-gradient(135deg, var(--orange-primary), var(--orange-medium));
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 14px 42px;
+            border: none;
+            border-radius: 50px;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 30px var(--orange-glow);
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-orange-primary::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.10), transparent);
+            transform: rotate(45deg) translateX(-100%);
+            transition: 0.6s;
+        }
+        .btn-orange-primary:hover::before {
+            transform: rotate(45deg) translateX(100%);
+        }
+        .btn-outline-orange {
+            background: transparent;
+            color: var(--orange-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 12px 36px;
+            border: 2px solid var(--orange-primary);
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 44px;
+            flex-wrap: wrap;
+        }
+        .hero-badge {
+            text-align: center;
+            padding: 16px 28px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid var(--border-light);
+            min-width: 110px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+        }
+        .hero-badge .number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--orange-primary);
+            display: block;
+            transition: all 0.3s ease;
+        }
+        .hero-badge .label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            font-weight: 400;
+        }
+        .hero-curve {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--cream);
+            clip-path: ellipse(70% 100% at 50% 100%);
+            z-index: 1;
+        }
+
+        .section-title-wrapper {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title-wrapper .sub-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--orange-medium);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .section-title-wrapper .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+        }
+        .section-title-wrapper .main-title .highlight {
+            color: var(--orange-primary);
+        }
+        .section-title-wrapper .main-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange-primary), var(--orange-light));
+            border-radius: 4px;
+            transition: width 0.6s ease;
+        }
+        .section-title-wrapper:hover .main-title::after {
+            width: 100px;
+        }
+
+        section {
+            padding: 70px 0;
+        }
+        section:nth-child(even) {
+            background: var(--white);
+        }
+        .section-alt {
+            background: var(--off-white);
+        }
+
+        .card-premium {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 28px;
+            box-shadow: var(--shadow);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--border-light);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--orange-primary), var(--orange-light), var(--orange-primary));
+            transform: translateX(-100%);
+            transition: all 0.5s ease;
+        }
+        .card-premium:hover::before {
+            transform: translateX(0);
+        }
+        .card-premium .card-icon {
+            font-size: 2.4rem;
+            color: var(--orange-primary);
+            margin-bottom: 14px;
+        }
+
+        .karyakarta-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+            height: 100%;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .karyakarta-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        }
+        .karyakarta-card img {
+            width: 100%;
+            max-width: 220px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            margin: 0 auto 15px;
+            border: 3px solid var(--orange-primary);
+            padding: 2px;
+            background: var(--orange-pale);
+            transition: all 0.4s ease;
+        }
+        .karyakarta-card:hover img {
+            transform: scale(1.04);
+            border-color: var(--orange-deep);
+        }
+        .karyakarta-card h5 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+        .karyakarta-card .role-text {
+            color: var(--orange-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        #page-about {
+            background: var(--white);
+            padding: 70px 0;
+        }
+        .about-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+        }
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .about-feature {
+            text-align: center;
+            padding: 18px 16px;
+            background: var(--off-white);
+            border-radius: 16px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--border-light);
+        }
+        .about-feature:hover {
+            transform: translateY(-6px);
+            border-color: var(--orange-light);
+            box-shadow: var(--shadow);
+        }
+        .about-feature i {
+            font-size: 2rem;
+            color: var(--orange-primary);
+            transition: all 0.3s ease;
+        }
+        .about-feature:hover i {
+            transform: scale(1.15);
+        }
+        .about-feature h6 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 4px 0 2px;
+        }
+        .about-feature small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .mgmt-section {
+            background: white;
+            border-radius: 20px;
+            padding: 24px 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-light);
+            margin-bottom: 24px;
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        .mgmt-section:hover {
+            border-color: var(--orange-pale);
+            box-shadow: var(--shadow-hover);
+        }
+        .mgmt-section h3 {
+            color: var(--text-dark);
+            margin-bottom: 18px;
+            border-bottom: 2px solid var(--orange-pale);
+            padding-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+        .mgmt-section h3 .badge-orange {
+            background: var(--orange-pale);
+            color: var(--orange-primary);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .stat-box {
+            background: var(--off-white);
+            padding: 16px 14px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s ease;
+        }
+        .stat-box:hover {
+            transform: translateY(-4px);
+            border-color: var(--orange-light);
+            box-shadow: var(--shadow);
+        }
+        .stat-box .num {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--orange-primary);
+        }
+        .stat-box .label {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .stat-box .sub {
+            font-size: 11px;
+            color: #aaa;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+            color: var(--text-dark);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--orange-primary);
+            outline: none;
+            box-shadow: 0 0 0 4px var(--orange-glow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, var(--orange-primary), var(--orange-medium));
+            color: white;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .btn-orange:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px var(--orange-glow);
+            color: white;
+        }
+        .btn-orange-outline {
+            background: transparent;
+            color: var(--orange-primary);
+            border: 2px solid var(--orange-primary);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-orange-outline:hover {
+            background: var(--orange-primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 24px var(--orange-glow);
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 11px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 2px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-sm:hover {
+            transform: scale(1.06);
+        }
+        .btn-sm.green {
+            background: #4caf50;
+            color: white;
+        }
+        .btn-sm.green:hover {
+            background: #388e3c;
+        }
+        .btn-sm.red {
+            background: #ef5350;
+            color: white;
+        }
+        .btn-sm.red:hover {
+            background: #c62828;
+        }
+        .btn-sm.orange-sm {
+            background: var(--orange-primary);
+            color: white;
+        }
+        .btn-sm.orange-sm:hover {
+            background: var(--orange-deep);
+        }
+        .btn-sm.blue {
+            background: #42a5f5;
+            color: white;
+        }
+        .btn-sm.blue:hover {
+            background: #0b7dda;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        .mgmt-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .mgmt-table th {
+            background: var(--off-white);
+            padding: 10px 10px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--orange-pale);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .mgmt-table td {
+            padding: 10px;
+            border-bottom: 1px solid #f0ece6;
+        }
+        .mgmt-table tr:hover {
+            background: var(--orange-pale);
+        }
+        .mgmt-table .total-row {
+            background: var(--off-white);
+            font-weight: 700;
+            border-top: 2px solid var(--orange-pale);
+        }
+
+        .status-badge {
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-paid {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        .status-unpaid {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .status-partial {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 36px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .empty-msg i {
+            font-size: 2.4rem;
+            display: block;
+            margin-bottom: 8px;
+            color: var(--orange-light);
+        }
+
+        .alert-custom {
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-left: 4px solid #4caf50;
+        }
+        .alert-error {
+            background: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #ef5350;
+        }
+
+        .flex-wrap-custom {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .two-col-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .two-col-row .col-half {
+            flex: 1 1 calc(50% - 12px);
+            min-width: 300px;
+        }
+        .two-col-row .col-half:first-child {
+            order: 1;
+        }
+        .two-col-row .col-half:last-child {
+            order: 2;
+        }
+
+        .export-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .export-btn-group .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .export-btn-group .btn-sm:hover {
+            transform: translateY(-3px);
+        }
+        .btn-export-pdf {
+            background: #d32f2f;
+            color: white;
+        }
+        .btn-export-pdf:hover {
+            background: #b71c1c;
+        }
+        .btn-export-image {
+            background: #2e7d32;
+            color: white;
+        }
+        .btn-export-image:hover {
+            background: #1b5e20;
+        }
+
+        .capture-area {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid var(--border-light);
+            max-width: 1000px;
+            margin: auto;
+            font-family: 'Poppins', sans-serif;
+        }
+        .capture-area .export-header {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--orange-primary);
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--orange-pale);
+            padding-bottom: 8px;
+        }
+        .capture-area .export-sub {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .capture-area .export-footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #aaa;
+            margin-top: 12px;
+            border-top: 1px solid var(--border-light);
+            padding-top: 8px;
+        }
+        .capture-area .mgmt-table {
+            font-size: 12px;
+        }
+        .capture-area .mgmt-table th {
+            background: var(--orange-pale);
+        }
+        .capture-area .mgmt-table td,
+        .capture-area .mgmt-table th {
+            padding: 8px 10px;
+        }
+
+        .password-modal .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: modalFadeIn 0.4s ease;
+        }
+        @keyframes modalFadeIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .password-modal .modal-header {
+            border-bottom: 2px solid var(--orange-pale);
+            padding: 20px 24px 12px;
+        }
+        .password-modal .modal-header .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .password-modal .modal-body {
+            padding: 24px;
+        }
+        .password-modal .modal-footer {
+            border-top: 2px solid var(--orange-pale);
+            padding: 12px 24px 20px;
+        }
+        .password-modal .form-control:focus {
+            border-color: var(--orange-primary);
+            box-shadow: 0 0 0 4px var(--orange-glow);
+        }
+        .password-modal .btn-confirm {
+            background: var(--orange-primary);
+            color: white;
+            border: none;
+            padding: 8px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .password-modal .btn-confirm:hover {
+            background: var(--orange-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px var(--orange-glow);
+        }
+        .password-modal .btn-cancel {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-light);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .password-modal .btn-cancel:hover {
+            background: var(--off-white);
+        }
+        .password-error {
+            color: #c62828;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+        }
+        .password-error.show {
+            display: block;
+        }
+
+        .password-setting {
+            background: var(--orange-pale);
+            border-radius: 14px;
+            padding: 16px 20px;
+            border: 1px solid var(--orange-light);
+        }
+        .password-setting .form-group {
+            margin-bottom: 8px;
+        }
+        .password-setting .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+        .password-setting .form-group input {
+            border: 2px solid var(--border-light);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            width: 100%;
+            max-width: 280px;
+            transition: all 0.3s ease;
+        }
+        .password-setting .form-group input:focus {
+            border-color: var(--orange-primary);
+            outline: none;
+            box-shadow: 0 0 0 4px var(--orange-glow);
+        }
+        .password-setting .btn-sm {
+            padding: 6px 20px;
+            font-size: 0.8rem;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .password-setting .btn-sm:hover {
+            transform: translateY(-3px);
+        }
+        .password-setting .btn-update-pw {
+            background: var(--orange-primary);
+            color: white;
+        }
+        .password-setting .btn-update-pw:hover {
+            background: var(--orange-deep);
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: rgba(255, 255, 255, 0.75);
+            padding: 48px 0 24px;
+            border-top: 3px solid var(--orange-primary);
+            position: relative;
+            overflow: hidden;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(230, 81, 0, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        footer .footer-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--orange-light);
+        }
+        footer .footer-brand i {
+            color: var(--orange-primary);
+            margin-right: 6px;
+        }
+        footer .footer-tagline {
+            color: var(--gold);
+            font-size: 1.1rem;
+            font-family: 'Playfair Display', serif;
+            margin: 4px 0;
+        }
+        footer .footer-links a {
+            color: rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+        footer .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--orange-primary);
+            transition: all 0.3s ease;
+        }
+        footer .footer-links a:hover {
+            color: var(--orange-light);
+        }
+        footer .footer-links a:hover::after {
+            width: 100%;
+        }
+        footer .social-icons a {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(255, 255, 255, 0.06);
+            width: 44px;
+            height: 44px;
+            line-height: 44px;
+            text-align: center;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+            margin: 0 6px;
+            font-size: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-decoration: none;
+        }
+        footer .social-icons a:hover {
+            background: var(--orange-primary);
+            color: white;
+            transform: translateY(-5px) scale(1.08);
+            border-color: var(--orange-primary);
+            box-shadow: 0 8px 24px var(--orange-glow);
+        }
+        footer .footer-divider {
+            border-color: rgba(255, 255, 255, 0.06);
+            margin: 28px 0;
+        }
+        footer .footer-bottom-text {
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+        footer .footer-bottom-text .highlight {
+            color: var(--orange-light);
+            opacity: 1;
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+            .hero .subtitle {
+                font-size: 1rem;
+                letter-spacing: 4px;
+            }
+            .section-title-wrapper .main-title {
+                font-size: 2.2rem;
+            }
+            .navbar-brand {
+                font-size: 1.1rem;
+            }
+            .nav-link {
+                font-size: 0.85rem;
+                margin: 2px 0;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .two-col-row .col-half {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding: 120px 0 50px;
+                scroll-margin-top: 60px;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+                letter-spacing: 1px;
+            }
+            .hero .subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+            .hero .tagline {
+                font-size: 0.9rem;
+            }
+            .hero .tagline span {
+                margin: 0 4px;
+            }
+            .hero-badges {
+                gap: 12px;
+            }
+            .hero-badge {
+                padding: 12px 18px;
+                min-width: 80px;
+            }
+            .hero-badge .number {
+                font-size: 1.6rem;
+            }
+            .hero-ganesh-symbol {
+                font-size: 3.2rem;
+            }
+            .section-title-wrapper .main-title {
+                font-size: 1.8rem;
+            }
+            section {
+                padding: 50px 0;
+            }
+            .card-premium {
+                padding: 22px 18px;
+            }
+            .hero-curve {
+                height: 40px;
+                clip-path: ellipse(80% 100% at 50% 100%);
+            }
+            footer .footer-links a {
+                display: inline-block;
+                margin: 4px 6px;
+                font-size: 0.8rem;
+            }
+            .mgmt-section {
+                padding: 16px 14px;
+            }
+            .mgmt-section h3 {
+                font-size: 1rem;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                font-size: 16px;
+                padding: 10px 12px;
+            }
+            .btn-orange,
+            .btn-orange-outline {
+                width: 100%;
+                justify-content: center;
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            .flex-wrap-custom {
+                flex-direction: column;
+                width: 100%;
+            }
+            .flex-wrap-custom .btn-orange,
+            .flex-wrap-custom .btn-orange-outline {
+                width: 100%;
+            }
+            .two-col-row .col-half {
+                flex: 1 1 100%;
+                min-width: 0;
+            }
+            .capture-area .mgmt-table {
+                font-size: 10px;
+            }
+            .capture-area .mgmt-table th,
+            .capture-area .mgmt-table td {
+                padding: 4px 4px;
+            }
+            .lang-toggle {
+                font-size: 0.7rem;
+                padding: 2px 10px;
+            }
+            .export-btn-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .export-btn-group .btn-sm {
+                width: 100%;
+                justify-content: center;
+            }
+            .password-setting .form-group input {
+                max-width: 100%;
+            }
+            .table-wrapper {
+                margin: 0 -6px;
+            }
+            .mgmt-table th,
+            .mgmt-table td {
+                padding: 6px 4px;
+                font-size: 0.7rem;
+            }
+            .mgmt-table .btn-sm {
+                font-size: 0.6rem;
+                padding: 2px 8px;
+            }
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 100px 0 40px;
+                scroll-margin-top: 56px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .hero .subtitle {
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+            }
+            .hero .tagline {
+                font-size: 0.8rem;
+            }
+            .section-title-wrapper .main-title {
+                font-size: 1.5rem;
+            }
+            .btn-orange-primary {
+                padding: 10px 24px;
+                font-size: 0.85rem;
+            }
+            .btn-outline-orange {
+                padding: 8px 20px;
+                font-size: 0.8rem;
+            }
+            .hero-badges {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-badge {
+                flex: 1 0 40%;
+                max-width: 140px;
+            }
+            .hero-ganesh-symbol {
+                font-size: 2.6rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .mgmt-table th,
+            .mgmt-table td {
+                padding: 4px 3px;
+                font-size: 0.6rem;
+            }
+            footer .footer-brand {
+                font-size: 1.2rem;
+            }
+            footer .social-icons a {
+                width: 36px;
+                height: 36px;
+                line-height: 36px;
+                font-size: 1rem;
+                margin: 0 3px;
+            }
+            .hero-curve {
+                height: 28px;
+                clip-path: ellipse(90% 100% at 50% 100%);
+            }
+            .lang-toggle {
+                font-size: 0.65rem;
+                padding: 2px 8px;
+            }
+            .capture-area .mgmt-table {
+                font-size: 8px;
+            }
+            .capture-area .mgmt-table th,
+            .capture-area .mgmt-table td {
+                padding: 2px 2px;
+            }
+            .password-setting .form-group input {
+                max-width: 100%;
+                font-size: 14px;
+            }
+            .btn-orange,
+            .btn-orange-outline,
+            .btn-confirm,
+            .btn-cancel {
+                width: 100%;
+                justify-content: center;
+            }
+            .flex-wrap-custom {
+                flex-direction: column;
+                width: 100%;
+            }
+            .flex-wrap-custom>* {
+                width: 100%;
+            }
+            .modal-footer {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .modal-footer .btn-confirm,
+            .modal-footer .btn-cancel {
+                width: 100%;
+            }
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        .text-orange {
+            color: var(--orange-primary);
+        }
+        .bg-orange-pale {
+            background: var(--orange-pale);
+        }
+        .rounded-16 {
+            border-radius: 16px;
+        }
+        .fw-600 {
+            font-weight: 600;
+        }
+        .mt-10 {
+            margin-top: 10px;
+        }
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+
+        @media print {
+            .capture-area {
+                background: white !important;
+                padding: 10px !important;
+            }
+            .capture-area .mgmt-table {
+                font-size: 9px !important;
+            }
+            .capture-area .mgmt-table th,
+            .capture-area .mgmt-table td {
+                padding: 4px 4px !important;
+            }
+        }
+
+        #page-karyakarta {
+            background: var(--off-white);
+            padding: 100px 0 60px;
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gold-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--orange-primary), transparent);
+            margin: 16px auto;
+        }
+
+        /* scroll-margin for all sections to account for fixed navbar */
+        .page-section {
+            scroll-margin-top: 80px;
+        }
+        @media (max-width: 768px) {
+            .page-section {
+                scroll-margin-top: 70px;
+            }
+        }
+        @media (max-width: 576px) {
+            .page-section {
+                scroll-margin-top: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    NAVBAR
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-ganesha"></i> <span data-i18n="brand">नवयुवक गणेश तरुण मंडळ</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" data-page="home" href="#home"><span
+                                data-i18n="nav_home">मुख्यपृष्ठ</span></a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="karyakarta" href="#karyakarta"><span
+                                data-i18n="nav_karyakarta">कार्यकर्ते</span></a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="about" href="#about"><span
+                                data-i18n="nav_about">मंडळाविषयी</span></a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="dashboard" href="#dashboard"><span
+                                data-i18n="nav_dashboard">📊 डॅशबोर्ड</span></a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="vargani" href="#vargani"><span
+                                data-i18n="nav_vargani">📋 वर्गणी</span></a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="hishob" href="#hishob"><span
+                                data-i18n="nav_hishob">💰 हिशोब</span></a></li>
+                </ul>
+                <button class="lang-toggle ms-2" id="langToggle" onclick="toggleLanguage()">
+                    <i class="bi bi-globe2"></i> <span id="langLabel">मराठी</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    PAGE WRAPPER
+    ============================================================ -->
+    <main>
+
+        <!-- ============================================================
+        HOME – HERO
+        ============================================================ -->
+        <section class="hero page-section active" id="page-home">
+            <div class="hero-content">
+                <div class="container">
+                    <div class="text-center mb-4">
+                        <img src="logo.png.png" alt="नवयुवक गणेश तरुण मंडळ, सांगोला" class="img-fluid"
+                            style="max-height: 280px; width: auto; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.08);">
+                    </div>
+
+                    <div class="tagline">
+                        <span>✦</span> <span data-i18n="hero_tag1">गणरायाची भक्ती</span> <span>|</span>
+                        <span>✦</span> <span data-i18n="hero_tag2">संस्कृतीचे जतन</span> <span>|</span>
+                        <span>✦</span> <span data-i18n="hero_tag3">समाजसेवा</span>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#about" class="btn-orange-primary" onclick="navigateTo('about')"><i
+                                class="bi bi-info-circle"></i> <span data-i18n="hero_btn_about">आमच्याबद्दल</span></a>
+                    </div>
+                    <div class="hero-badges">
+                        <div class="hero-badge">
+                            <span class="number">४०+</span>
+                            <span class="label" data-i18n="badge_years">वर्षे सेवा</span>
+                        </div>
+                        <div class="hero-badge">
+                            <span class="number">30+</span>
+                            <span class="label" data-i18n="badge_members">सदस्य</span>
+                        </div>
+                        <div class="hero-badge">
+                            <span class="number">१००%</span>
+                            <span class="label" data-i18n="badge_transparency">पारदर्शकता</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-curve"></div>
+            <div class="scroll-indicator" onclick="document.getElementById('page-karyakarta').scrollIntoView({behavior:'smooth'})">
+                <i class="bi bi-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        KARYAKARTA SECTION
+        ============================================================ -->
+        <section id="page-karyakarta" class="page-section section-alt">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll">
+                    <div class="sub-title" data-i18n="karyakarta_sub">आमचे कार्यकर्ते</div>
+                    <h2 class="main-title">
+                        <span data-i18n="karyakarta_title">मंडळाचे</span> <span class="highlight"
+                            data-i18n="karyakarta_highlight">कार्यकर्ते</span>
+                    </h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="adksy.jpg" alt="गिरिधर शेजवळ">
+                            <h5>गिरिधर शेजवळ</h5>
+                            <p class="role-text" data-i18n="role_president">अध्यक्ष</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="imran dad.jpg" alt="राजू मुलानी">
+                            <h5>राजू मुलानी</h5>
+                            <p class="role-text" data-i18n="role_vice_president">उपाध्यक्ष</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="kshitij.jpg" alt="क्षितिज लेंडवे">
+                            <h5>क्षितिज लेंडवे</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="imran.jpg" alt="इम्रान मुलानी">
+                            <h5>इम्रान मुलानी</h5>
+                            <p class="role-text" data-i18n="role_event_manager">कार्यकर्ता / इव्हेंट मॅनेजर</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="niru.jpg" alt="निरंजन चौधरी">
+                            <h5>निरंजन चौधरी</h5>
+                            <p class="role-text" data-i18n="role_event_manager">कार्यकर्ता / इव्हेंट मॅनेजर</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="sk.jpg" alt="सुयश काशीद">
+                            <h5>सुयश काशीद</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="salman.jpg" alt="सलमान मुलानी">
+                            <h5>सलमान मुलानी</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="om.jpg" alt="ओम सपाटे">
+                            <h5>ओम सपाटे</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="yugu.jpg" alt="युगंधर पाटील">
+                            <h5>युगंधर पाटील</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="niraj.jpg" alt="नीरज मंगळवेढेकर">
+                            <h5>नीरज मंगळवेढेकर</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="omh.jpg" alt="ओम हेगडे">
+                            <h5>ओम हेगडे</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-sm-6 col-6">
+                        <div class="karyakarta-card">
+                            <img src="nihal.jpg" alt="निहाल मुलानी">
+                            <h5>निहाल मुलानी</h5>
+                            <p class="role-text" data-i18n="role_worker">कार्यकर्ता</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        ABOUT
+        ============================================================ -->
+        <section id="page-about" class="page-section" style="background:var(--white);padding:70px 0;">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll">
+                    <div class="sub-title" data-i18n="about_sub">आमची ओळख</div>
+                    <h2 class="main-title"><span data-i18n="about_title">मंडळाविषयी</span> <span
+                            class="highlight">📿</span></h2>
+                </div>
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6 animate-on-scroll">
+                        <div class="card-premium" style="height:auto;">
+                            <div class="card-icon"><i class="bi bi-temple-hindu"></i></div>
+                            <p class="about-text" data-i18n="about_text1">
+                                <strong>नवयुवक गणेश तरुण मंडळ, सांगोला</strong> हे गेल्या 40+ वर्षांपासून
+                                गणेशोत्सव मोठ्या उत्साहात, भक्तिभावाने आणि सामाजिक बांधिलकी जपत साजरा करत आहे.
+                                मंडळाची स्थापना समाजात एकता, संस्कृती संवर्धन आणि युवा शक्तीला योग्य दिशा देण्याच्या
+                                उद्देशाने करण्यात आली.
+                            </p>
+                            <div class="gold-divider" style="margin:16px 0;"></div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <span class="badge"
+                                    style="background:var(--orange-primary);color:white;padding:6px 16px;border-radius:30px;"
+                                    data-i18n="badge_bhakti">गणेश भक्ती</span>
+                                <span class="badge"
+                                    style="background:var(--orange-medium);color:white;padding:6px 16px;border-radius:30px;"
+                                    data-i18n="badge_culture">सांस्कृतिक</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 animate-on-scroll">
+                        <div class="about-features">
+                            <div class="about-feature">
+                                <i class="bi bi-flag-fill"></i>
+                                <h6 data-i18n="feat_years">40+ वर्षे</h6>
+                                <small data-i18n="feat_years_label">सेवेचा वारसा</small>
+                            </div>
+                            <div class="about-feature">
+                                <i class="bi bi-people-fill"></i>
+                                <h6 data-i18n="feat_members">५०+ सदस्य</h6>
+                                <small data-i18n="feat_members_label">समर्पित कार्यकर्ते</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        DASHBOARD
+        ============================================================ -->
+        <section id="page-dashboard" class="page-section" style="background:var(--off-white);padding:100px 0 60px;">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll">
+                    <div class="sub-title" data-i18n="mgmt_sub">व्यवस्थापन</div>
+                    <h2 class="main-title"><span data-i18n="dashboard_title">📊 डॅशबोर्ड</span></h2>
+                </div>
+
+                <div class="stats-grid" id="dashboardStats"></div>
+
+                <div class="two-col-row">
+                    <div class="col-half">
+                        <div class="mgmt-section">
+                            <h3><span data-i18n="dashboard_quick_actions">📌 द्रुत क्रिया</span></h3>
+                            <div class="flex-wrap-custom">
+                                <button class="btn-orange" onclick="navigateTo('vargani')"><i
+                                        class="bi bi-plus-circle"></i> <span data-i18n="dashboard_add_vargani">वर्गणी
+                                        जोडा</span></button>
+                                <button class="btn-orange" onclick="navigateTo('hishob')"><i
+                                        class="bi bi-plus-circle"></i> <span data-i18n="dashboard_add_hishob">हिशोब
+                                        जोडा</span></button>
+                                <button class="btn-orange-outline" onclick="refreshDashboard()"><i
+                                        class="bi bi-arrow-repeat"></i> <span
+                                        data-i18n="refresh_btn">रिफ्रेश</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-half">
+                        <div class="mgmt-section">
+                            <h3><span data-i18n="dashboard_mandal_info">ℹ️ मंडळ माहिती</span></h3>
+                            <div class="row" style="font-size:0.9rem;">
+                                <div class="col-md-6">
+                                    <p><strong data-i18n="dashboard_name_label">नाव:</strong> <span
+                                            data-i18n="mandal_name_static">नवयुवक गणेश तरुण मंडळ, सांगोला</span></p>
+                                    <p><strong data-i18n="dashboard_financial_year_label">आर्थिक वर्ष:</strong>
+                                        २०२६-२०२७</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong data-i18n="dashboard_total_vargani_label">एकूण वर्गणी:</strong> <span
+                                            id="dashTotalVargani" class="fw-bold text-orange">0</span></p>
+                                    <p><strong data-i18n="dashboard_total_collected_label">एकूण जमा:</strong> ₹<span
+                                            id="dashTotalCollected" class="fw-bold text-orange">0.00</span></p>
+                                    <p><strong data-i18n="dashboard_total_expenses_label">एकूण खर्च:</strong> ₹<span
+                                            id="dashTotalExpenses" class="fw-bold text-orange">0.00</span></p>
+                                    <p><strong data-i18n="dashboard_balance_label">शिल्लक:</strong> ₹<span
+                                            id="dashBalance" class="fw-bold text-orange">0.00</span></p>
+                                </div>
+                            </div>
+                            <div class="password-setting mt-3">
+                                <div class="form-group">
+                                    <label data-i18n="pw_new_label">नवीन पासवर्ड</label>
+                                    <input type="text" id="newPasswordInput" placeholder="नवीन पासवर्ड" />
+                                </div>
+                                <button class="btn-sm btn-update-pw" onclick="updatePassword()">
+                                    <i class="bi bi-key"></i> <span data-i18n="pw_update_btn">पासवर्ड बदला</span>
+                                </button>
+                                <div id="passwordUpdateAlert" class="mt-2"></div>
+                                <small class="text-muted d-block mt-1" style="font-size:0.7rem;"
+                                    data-i18n="pw_default_hint">डीफॉल्ट: ganpati2026</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        VARGANI
+        ============================================================ -->
+        <section id="page-vargani" class="page-section" style="background:var(--white);padding:100px 0 60px;">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll">
+                    <div class="sub-title" data-i18n="mgmt_sub">व्यवस्थापन</div>
+                    <h2 class="main-title"><span data-i18n="vargani_title">📋 वर्गणी व्यवस्थापन</span></h2>
+                </div>
+
+                <div class="two-col-row">
+                    <div class="col-half">
+                        <div class="mgmt-section">
+                            <h3>
+                                <span data-i18n="vargani_list_title">📋 वर्गणी यादी</span>
+                                <div class="export-btn-group">
+                                    <button class="btn-sm btn-export-pdf" onclick="exportVarganiPDF()"><i
+                                            class="bi bi-filetype-pdf"></i> PDF</button>
+                                    <button class="btn-sm btn-export-image" onclick="exportVarganiImage()"><i
+                                            class="bi bi-image"></i> Image</button>
+                                </div>
+                            </h3>
+                            <div id="varganiListContainer"></div>
+                        </div>
+                    </div>
+                    <div class="col-half">
+                        <div class="mgmt-section">
+                            <h3><span data-i18n="vargani_add_title">➕ नवीन वर्गणी</span></h3>
+                            <div id="varganiFormAlert"></div>
+                            <form id="varganiForm">
+                                <div class="form-group">
+                                    <label data-i18n="vargani_form_name">पूर्ण नाव *</label>
+                                    <input type="text" id="vName" required placeholder="उदा. राजेश शर्मा" />
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label data-i18n="vargani_form_mobile">मोबाइल क्रमांक</label>
+                                        <input type="text" id="vMobile" placeholder="9876543210" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="vargani_form_amount">रक्कम (₹) *</label>
+                                        <input type="number" id="vAmount" step="0.01" required placeholder="1000" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label data-i18n="vargani_form_address">पत्ता</label>
+                                    <textarea id="vAddress" rows="2" placeholder="पत्ता"></textarea>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label data-i18n="vargani_form_status">पेमेंट स्थिती</label>
+                                        <select id="vStatus">
+                                            <option value="unpaid" data-i18n="vargani_status_unpaid">बाकी</option>
+                                            <option value="paid" data-i18n="vargani_status_paid">भरले</option>
+                                            <option value="partial" data-i18n="vargani_status_partial">अंशतः</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="vargani_form_notes">सूचना</label>
+                                        <input type="text" id="vNotes" placeholder="ऐच्छिक सूचना" />
+                                    </div>
+                                </div>
+                                <div class="flex-wrap-custom">
+                                    <button type="submit" class="btn-orange" id="varganiSubmitBtn"><i
+                                            class="bi bi-save"></i> <span data-i18n="vargani_save_btn">वर्गणी जतन
+                                            करा</span></button>
+                                    <button type="reset" class="btn-orange-outline"><span
+                                            data-i18n="vargani_reset_btn">↺ रीसेट</span></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+        HISHOB
+        ============================================================ -->
+        <section id="page-hishob" class="page-section" style="background:var(--off-white);padding:100px 0 60px;">
+            <div class="container">
+                <div class="section-title-wrapper animate-on-scroll">
+                    <div class="sub-title" data-i18n="mgmt_sub">व्यवस्थापन</div>
+                    <h2 class="main-title"><span data-i18n="hishob_title">💰 हिशोब व्यवस्थापन</span></h2>
+                </div>
+
+                <div class="two-col-row">
+                    <div class="col-half">
+                        <div class="mgmt-section">
+                            <h3>
+                                <span data-i18n="hishob_list_title">📊 हिशोब यादी</span>
+                                <div class="export-btn-group">
+                                    <button class="btn-sm btn-export-pdf" onclick="exportHishobPDF()"><i
+                                            class="bi bi-filetype-pdf"></i> PDF</button>
+                                    <button class="btn-sm btn-export-image" onclick="exportHishobImage()"><i
+                                            class="bi bi-image"></i> Image</button>
+                                </div>
+                            </h3>
+                            <div id="hishobListContainer"></div>
+                        </div>
+                    </div>
+                    <div class="col-half">
+                        <div class="mgmt-section">
+                            <h3><span data-i18n="hishob_add_title">💸 नवीन हिशोब (खर्च / जमा)</span></h3>
+                            <div id="hishobFormAlert"></div>
+                            <form id="hishobForm">
+                                <div class="form-group">
+                                    <label data-i18n="hishob_form_desc">वर्णन *</label>
+                                    <input type="text" id="hDesc" required placeholder="उदा. पंडाल सजावट" />
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label data-i18n="hishob_form_category">श्रेणी</label>
+                                        <select id="hCategory">
+                                            <option value="" data-i18n="hishob_category_select">निवडा</option>
+                                            <option value="Decoration" data-i18n="hishob_cat_decoration">सजावट</option>
+                                            <option value="Pandal" data-i18n="hishob_cat_pandal">पंडाल</option>
+                                            <option value="Prasad" data-i18n="hishob_cat_prasad">प्रसाद</option>
+                                            <option value="Sound" data-i18n="hishob_cat_sound">साऊंड</option>
+                                            <option value="Transport" data-i18n="hishob_cat_transport">वाहतूक</option>
+                                            <option value="Miscellaneous" data-i18n="hishob_cat_misc">विविध</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="hishob_form_amount">रक्कम (₹) *</label>
+                                        <input type="number" id="hAmount" step="0.01" required placeholder="500" />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label data-i18n="hishob_form_date">तारीख</label>
+                                        <input type="date" id="hDate" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="hishob_form_paid_to">दिले / घेतले</label>
+                                        <input type="text" id="hPaidTo" placeholder="व्यक्ती / संस्था" />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label data-i18n="hishob_form_receipt">पावती क्र.</label>
+                                        <input type="text" id="hReceipt" placeholder="ऐच्छिक" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label data-i18n="hishob_form_notes">सूचना</label>
+                                        <input type="text" id="hNotes" placeholder="ऐच्छिक" />
+                                    </div>
+                                </div>
+                                <div class="flex-wrap-custom">
+                                    <button type="submit" class="btn-orange" id="hishobSubmitBtn"><i
+                                            class="bi bi-save"></i> <span data-i18n="hishob_save_btn">हिशोब जतन
+                                            करा</span></button>
+                                    <button type="reset" class="btn-orange-outline"><span data-i18n="hishob_reset_btn">↺
+                                            रीसेट</span></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer>
+        <div class="container text-center">
+            <div class="footer-brand">
+                <i class="bi bi-ganesha"></i> <span data-i18n="brand">नवयुवक गणेश तरुण मंडळ</span>
+            </div>
+            <div class="footer-tagline" data-i18n="footer_tagline">गणपती बाप्पा मोरया 🙏</div>
+            <div class="footer-links mt-3">
+                <a href="#" onclick="navigateTo('home')" data-i18n="nav_home">मुख्यपृष्ठ</a>
+                <a href="#" onclick="navigateTo('karyakarta')" data-i18n="nav_karyakarta">कार्यकर्ते</a>
+                <a href="#" onclick="navigateTo('about')" data-i18n="nav_about">मंडळाविषयी</a>
+                <a href="#" onclick="navigateTo('dashboard')" data-i18n="nav_dashboard">📊 डॅशबोर्ड</a>
+                <a href="#" onclick="navigateTo('vargani')" data-i18n="nav_vargani">📋 वर्गणी</a>
+                <a href="#" onclick="navigateTo('hishob')" data-i18n="nav_hishob">💰 हिशोब</a>
+            </div>
+            <div class="social-icons mt-3">
+                <a href="#"><i class="bi bi-facebook"></i></a>
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+                <a href="#"><i class="bi bi-whatsapp"></i></a>
+                <a href="#"><i class="bi bi-twitter"></i></a>
+            </div>
+            <hr class="footer-divider" />
+            <p class="footer-bottom-text">
+                © २०२६ <span class="highlight"><span data-i18n="brand">नवयुवक गणेश तरुण मंडळ</span></span> | <span
+                    data-i18n="footer_location">सांगोला, जि. सोलापूर</span>
+            </p>
+            <p class="footer-bottom-text" style="font-size:0.7rem;opacity:0.3;">
+                <i class="bi bi-code-square"></i> <span data-i18n="footer_credit">निर्मिती: गणपती मंडळ तंत्रज्ञान
+                    विभाग</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    PASSWORD MODAL
+    ============================================================ -->
+    <div class="modal fade password-modal" id="passwordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="bi bi-shield-lock text-orange"></i> <span
+                            data-i18n="pw_modal_title">प्रशासकीय पुष्टीकरण</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted" style="font-size:0.9rem;" data-i18n="pw_modal_desc">कृपया प्रशासकीय पासवर्ड
+                        प्रविष्ट करा.</p>
+                    <div class="form-group">
+                        <input type="password" id="passwordModalInput" class="form-control" placeholder="पासवर्ड प्रविष्ट करा"
+                            autofocus />
+                        <div class="password-error" id="passwordModalError" data-i18n="pw_modal_error">❌ चुकीचा पासवर्ड.
+                            कृपया पुन्हा प्रयत्न करा.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" data-bs-dismiss="modal" data-i18n="pw_modal_cancel">रद्द</button>
+                    <button class="btn-confirm" id="passwordModalConfirm" data-i18n="pw_modal_confirm">पुष्टी
+                        करा</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+    SCRIPTS
+    ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+    </script>
+
+    <script>
+        // ============================================================
+        // TRANSLATION SYSTEM
+        // ============================================================
+
+        const translations = {
+            'brand': { mr: 'नवयुवक गणेश तरुण मंडळ', en: 'Navayuvak Ganesh Tarun Mandal' },
+            'nav_home': { mr: 'मुख्यपृष्ठ', en: 'Home' },
+            'nav_karyakarta': { mr: 'कार्यकर्ते', en: 'Team' },
+            'nav_about': { mr: 'मंडळाविषयी', en: 'About' },
+            'nav_dashboard': { mr: '📊 डॅशबोर्ड', en: '📊 Dashboard' },
+            'nav_vargani': { mr: '📋 वर्गणी', en: '📋 Vargani' },
+            'nav_hishob': { mr: '💰 हिशोब', en: '💰 Hishob' },
+            'hero_tag1': { mr: 'गणरायाची भक्ती', en: 'Devotion to Ganesh' },
+            'hero_tag2': { mr: 'संस्कृतीचे जतन', en: 'Preserving Culture' },
+            'hero_tag3': { mr: 'समाजसेवा', en: 'Social Service' },
+            'hero_btn_about': { mr: 'आमच्याबद्दल', en: 'About Us' },
+            'badge_years': { mr: 'वर्षे सेवा', en: 'Years of Service' },
+            'badge_members': { mr: 'सदस्य', en: 'Members' },
+            'badge_transparency': { mr: 'पारदर्शकता', en: 'Transparency' },
+            'about_sub': { mr: 'आमची ओळख', en: 'Our Identity' },
+            'about_title': { mr: 'मंडळाविषयी', en: 'About Us' },
+            'about_text1': { mr: '<strong>नवयुवक गणेश तरुण मंडळ, सांगोला</strong> हे गेल्या 40+ वर्षांपासून गणेशोत्सव मोठ्या उत्साहात, भक्तिभावाने आणि सामाजिक बांधिलकी जपत साजरा करत आहे. मंडळाची स्थापना समाजात एकता, संस्कृती संवर्धन आणि युवा शक्तीला योग्य दिशा देण्याच्या उद्देशाने करण्यात आली.',
+                en: '<strong>Navayuvak Ganesh Tarun Mandal, Sangola</strong> has been celebrating Ganeshotsav with great enthusiasm, devotion and social commitment for over 40 years. The mandal was established with the aim of bringing unity in society, preserving culture and giving right direction to the youth.' },
+            'badge_bhakti': { mr: 'गणेश भक्ती', en: 'Ganesh Devotion' },
+            'badge_culture': { mr: 'सांस्कृतिक', en: 'Cultural' },
+            'feat_years': { mr: '40+ वर्षे', en: '40+ Years' },
+            'feat_years_label': { mr: 'सेवेचा वारसा', en: 'Legacy of Service' },
+            'feat_members': { mr: '५०+ सदस्य', en: '50+ Members' },
+            'feat_members_label': { mr: 'समर्पित कार्यकर्ते', en: 'Dedicated Team' },
+            'mgmt_sub': { mr: 'व्यवस्थापन', en: 'Management' },
+            'refresh_btn': { mr: 'रिफ्रेश', en: 'Refresh' },
+            'dashboard_title': { mr: '📊 डॅशबोर्ड', en: '📊 Dashboard' },
+            'dashboard_quick_actions': { mr: '📌 द्रुत क्रिया', en: '📌 Quick Actions' },
+            'dashboard_add_vargani': { mr: 'वर्गणी जोडा', en: 'Add Vargani' },
+            'dashboard_add_hishob': { mr: 'हिशोब जोडा', en: 'Add Hishob' },
+            'dashboard_mandal_info': { mr: 'ℹ️ मंडळ माहिती', en: 'ℹ️ Mandal Info' },
+            'dashboard_name_label': { mr: 'नाव:', en: 'Name:' },
+            'mandal_name_static': { mr: 'नवयुवक गणेश तरुण मंडळ, सांगोला', en: 'Navayuvak Ganesh Tarun Mandal, Sangola' },
+            'dashboard_financial_year_label': { mr: 'आर्थिक वर्ष:', en: 'Financial Year:' },
+            'dashboard_total_vargani_label': { mr: 'एकूण वर्गणी:', en: 'Total Vargani:' },
+            'dashboard_total_collected_label': { mr: 'एकूण जमा:', en: 'Total Collected:' },
+            'dashboard_total_expenses_label': { mr: 'एकूण खर्च:', en: 'Total Expenses:' },
+            'dashboard_balance_label': { mr: 'शिल्लक:', en: 'Balance:' },
+            'pw_settings': { mr: 'प्रशासकीय पासवर्ड', en: 'Admin Password' },
+            'pw_new_label': { mr: 'नवीन पासवर्ड', en: 'New Password' },
+            'pw_update_btn': { mr: 'पासवर्ड बदला', en: 'Change Password' },
+            'pw_default_hint': { mr: 'डीफॉल्ट: ganpati2026', en: 'Default: ganpati2026' },
+            'pw_modal_title': { mr: 'प्रशासकीय पुष्टीकरण', en: 'Admin Verification' },
+            'pw_modal_desc': { mr: 'कृपया प्रशासकीय पासवर्ड प्रविष्ट करा.', en: 'Please enter the admin password.' },
+            'pw_modal_error': { mr: '❌ चुकीचा पासवर्ड. कृपया पुन्हा प्रयत्न करा.',
+                en: '❌ Incorrect password. Please try again.' },
+            'pw_modal_cancel': { mr: 'रद्द', en: 'Cancel' },
+            'pw_modal_confirm': { mr: 'पुष्टी करा', en: 'Confirm' },
+            'pw_update_success': { mr: '✅ पासवर्ड यशस्वीरित्या बदलला.', en: '✅ Password changed successfully.' },
+            'pw_update_error': { mr: '❌ पासवर्ड रिक्त असू शकत नाही.', en: '❌ Password cannot be empty.' },
+            'vargani_title': { mr: '📋 वर्गणी व्यवस्थापन', en: '📋 Vargani Management' },
+            'vargani_add_title': { mr: '➕ नवीन वर्गणी', en: '➕ Add Vargani' },
+            'vargani_form_name': { mr: 'पूर्ण नाव *', en: 'Full Name *' },
+            'vargani_form_mobile': { mr: 'मोबाइल क्रमांक', en: 'Mobile Number' },
+            'vargani_form_amount': { mr: 'रक्कम (₹) *', en: 'Amount (₹) *' },
+            'vargani_form_address': { mr: 'पत्ता', en: 'Address' },
+            'vargani_form_status': { mr: 'पेमेंट स्थिती', en: 'Payment Status' },
+            'vargani_status_unpaid': { mr: 'बाकी', en: 'Unpaid' },
+            'vargani_status_paid': { mr: 'भरले', en: 'Paid' },
+            'vargani_status_partial': { mr: 'अंशतः', en: 'Partial' },
+            'vargani_form_notes': { mr: 'सूचना', en: 'Notes' },
+            'vargani_save_btn': { mr: 'वर्गणी जतन करा', en: 'Save Vargani' },
+            'vargani_reset_btn': { mr: '↺ रीसेट', en: '↺ Reset' },
+            'vargani_list_title': { mr: '📋 वर्गणी यादी', en: '📋 Vargani List' },
+            'hishob_title': { mr: '💰 हिशोब व्यवस्थापन', en: '💰 Hishob Management' },
+            'hishob_add_title': { mr: '💸 नवीन हिशोब (खर्च / जमा)', en: '💸 Add Hishob (Expense / Income)' },
+            'hishob_form_desc': { mr: 'वर्णन *', en: 'Description *' },
+            'hishob_form_category': { mr: 'श्रेणी', en: 'Category' },
+            'hishob_category_select': { mr: 'निवडा', en: 'Select' },
+            'hishob_cat_decoration': { mr: 'सजावट', en: 'Decoration' },
+            'hishob_cat_pandal': { mr: 'पंडाल', en: 'Pandal' },
+            'hishob_cat_prasad': { mr: 'प्रसाद', en: 'Prasad' },
+            'hishob_cat_sound': { mr: 'साऊंड', en: 'Sound' },
+            'hishob_cat_transport': { mr: 'वाहतूक', en: 'Transport' },
+            'hishob_cat_misc': { mr: 'विविध', en: 'Miscellaneous' },
+            'hishob_form_amount': { mr: 'रक्कम (₹) *', en: 'Amount (₹) *' },
+            'hishob_form_date': { mr: 'तारीख', en: 'Date' },
+            'hishob_form_paid_to': { mr: 'दिले / घेतले', en: 'Paid To / Received From' },
+            'hishob_form_receipt': { mr: 'पावती क्र.', en: 'Receipt No.' },
+            'hishob_form_notes': { mr: 'सूचना', en: 'Notes' },
+            'hishob_save_btn': { mr: 'हिशोब जतन करा', en: 'Save Hishob' },
+            'hishob_reset_btn': { mr: '↺ रीसेट', en: '↺ Reset' },
+            'hishob_list_title': { mr: '📊 हिशोब यादी', en: '📊 Hishob List' },
+            'footer_tagline': { mr: 'गणपती बाप्पा मोरया 🙏', en: 'Ganpati Bappa Morya 🙏' },
+            'footer_location': { mr: 'सांगोला, जि. सोलापूर', en: 'Sangola, Dist. Solapur' },
+            'footer_credit': { mr: 'निर्मिती: गणपती मंडळ तंत्रज्ञान विभाग', en: 'Created by: Mandal Tech Team' },
+            'stat_total_vargani': { mr: 'एकूण वर्गणी', en: 'Total Vargani' },
+            'stat_total_collected': { mr: 'एकूण जमा', en: 'Total Collected' },
+            'stat_pending': { mr: 'बाकी', en: 'Pending' },
+            'stat_total_expenses': { mr: 'एकूण खर्च', en: 'Total Expenses' },
+            'stat_balance': { mr: 'शिल्लक', en: 'Balance' },
+            'vargani_th_name': { mr: 'नाव', en: 'Name' },
+            'vargani_th_mobile': { mr: 'मोबाइल', en: 'Mobile' },
+            'vargani_th_amount': { mr: 'रक्कम (₹)', en: 'Amount (₹)' },
+            'vargani_th_paid': { mr: 'भरले (₹)', en: 'Paid (₹)' },
+            'vargani_th_status': { mr: 'स्थिती', en: 'Status' },
+            'vargani_th_receipt': { mr: 'पावती', en: 'Receipt' },
+            'vargani_th_date': { mr: 'तारीख', en: 'Date' },
+            'vargani_th_actions': { mr: 'क्रिया', en: 'Actions' },
+            'vargani_total': { mr: 'एकूण', en: 'Total' },
+            'vargani_mark_paid': { mr: 'भरले', en: 'Mark Paid' },
+            'hishob_th_desc': { mr: 'वर्णन', en: 'Description' },
+            'hishob_th_category': { mr: 'श्रेणी', en: 'Category' },
+            'hishob_th_amount': { mr: 'रक्कम (₹)', en: 'Amount (₹)' },
+            'hishob_th_date': { mr: 'तारीख', en: 'Date' },
+            'hishob_th_paid_to': { mr: 'दिले / घेतले', en: 'Paid To' },
+            'hishob_th_receipt': { mr: 'पावती', en: 'Receipt' },
+            'hishob_th_actions': { mr: 'क्रिया', en: 'Actions' },
+            'hishob_total': { mr: 'एकूण', en: 'Total' },
+            'karyakarta_sub': { mr: 'आमचे कार्यकर्ते', en: 'Our Team' },
+            'karyakarta_title': { mr: 'मंडळाचे', en: 'Mandal\'s' },
+            'karyakarta_highlight': { mr: 'कार्यकर्ते', en: 'Team' },
+            'role_president': { mr: 'अध्यक्ष', en: 'President' },
+            'role_vice_president': { mr: 'उपाध्यक्ष', en: 'Vice President' },
+            'role_worker': { mr: 'कार्यकर्ता', en: 'Worker' },
+            'role_event_manager': { mr: 'कार्यकर्ता / इव्हेंट मॅनेजर', en: 'Worker / Event Manager' },
+        };
+
+        let currentLanguage = localStorage.getItem('lang') || 'mr';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('lang', lang);
+            document.documentElement.lang = lang;
+            document.getElementById('langLabel').textContent = lang === 'mr' ? 'मराठी' : 'English';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang]) {
+                    el.innerHTML = translations[key][lang];
+                }
+            });
+            refreshDashboard();
+            renderVarganiList();
+            renderHishobList();
+        }
+
+        function toggleLanguage() {
+            const newLang = currentLanguage === 'mr' ? 'en' : 'mr';
+            setLanguage(newLang);
+        }
+
+        function t(key) {
+            return translations[key] ? translations[key][currentLanguage] : key;
+        }
+
+        // ============================================================
+        // PASSWORD SYSTEM
+        // ============================================================
+
+        function getAdminPassword() {
+            return localStorage.getItem('admin_password') || 'ganpati2026';
+        }
+
+        function setAdminPassword(pw) {
+            localStorage.setItem('admin_password', pw);
+        }
+
+        let passwordResolve = null;
+        let passwordReject = null;
+        let passwordModalInstance = null;
+
+        function showPasswordModal() {
+            return new Promise((resolve, reject) => {
+                const modalEl = document.getElementById('passwordModal');
+                const input = document.getElementById('passwordModalInput');
+                const errorEl = document.getElementById('passwordModalError');
+                const confirmBtn = document.getElementById('passwordModalConfirm');
+
+                input.value = '';
+                errorEl.classList.remove('show');
+                passwordResolve = resolve;
+                passwordReject = reject;
+
+                if (!passwordModalInstance) {
+                    passwordModalInstance = new bootstrap.Modal(modalEl, {
+                        backdrop: 'static',
+                        keyboard: false
+                    });
+                }
+
+                modalEl.addEventListener('shown.bs.modal', function() {
+                    input.focus();
+                }, { once: true });
+
+                const confirmHandler = function() {
+                    const entered = input.value.trim();
+                    if (entered === getAdminPassword()) {
+                        errorEl.classList.remove('show');
+                        passwordModalInstance.hide();
+                        resolve(true);
+                    } else {
+                        errorEl.classList.add('show');
+                        input.value = '';
+                        input.focus();
+                    }
+                };
+
+                const keyHandler = function(e) {
+                    if (e.key === 'Enter') {
+                        confirmHandler();
+                    }
+                };
+
+                confirmBtn.onclick = confirmHandler;
+                input.addEventListener('keyup', keyHandler);
+
+                modalEl.addEventListener('hidden.bs.modal', function() {
+                    confirmBtn.onclick = null;
+                    input.removeEventListener('keyup', keyHandler);
+                    if (passwordReject) {
+                        passwordReject('cancelled');
+                        passwordResolve = null;
+                        passwordReject = null;
+                    }
+                }, { once: true });
+
+                passwordModalInstance.show();
+            });
+        }
+
+        async function requirePassword(actionFn) {
+            try {
+                await showPasswordModal();
+                actionFn();
+            } catch (e) {
+                if (e !== 'cancelled') {
+                    console.warn('Password prompt error:', e);
+                }
+            }
+        }
+
+        function updatePassword() {
+            const input = document.getElementById('newPasswordInput');
+            const newPw = input.value.trim();
+            const alertEl = document.getElementById('passwordUpdateAlert');
+
+            if (!newPw) {
+                alertEl.innerHTML =
+                    `<div class="alert-custom alert-error">${t('pw_update_error')}</div>`;
+                setTimeout(() => { alertEl.innerHTML = ''; }, 3000);
+                return;
+            }
+
+            setAdminPassword(newPw);
+            alertEl.innerHTML =
+                `<div class="alert-custom alert-success">${t('pw_update_success')}</div>`;
+            input.value = '';
+            setTimeout(() => { alertEl.innerHTML = ''; }, 3000);
+        }
+
+        // ============================================================
+        // NAVIGATION — FIXED: home auto-loads on mobile
+        // ============================================================
+
+        function navigateTo(pageId) {
+            // 1) Switch sections
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+
+            // 2) Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // 3) Close mobile menu
+            const menu = document.getElementById('menu');
+            if (menu.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(menu);
+                if (bsCollapse) bsCollapse.hide();
+            }
+
+            // 4) Scroll to the correct position
+            if (pageId === 'home') {
+                setTimeout(() => {
+                    const homeEl = document.getElementById('page-home');
+                    if (homeEl) {
+                        homeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                }, 120);
+            } else {
+                // For other sections, scroll to the section itself
+                const section = document.getElementById('page-' + pageId);
+                if (section) {
+                    setTimeout(() => {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            // 5) Refresh data if needed
+            if (pageId === 'dashboard') refreshDashboard();
+            if (pageId === 'vargani') renderVarganiList();
+            if (pageId === 'hishob') renderHishobList();
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.dataset.page;
+                if (page) navigateTo(page);
+            });
+        });
+
+        // ============================================================
+        // DATA LAYER
+        // ============================================================
+
+        function getVargani() {
+            return JSON.parse(localStorage.getItem('vargani_mandal') || '[]');
+        }
+
+        function setVargani(data) {
+            localStorage.setItem('vargani_mandal', JSON.stringify(data));
+        }
+
+        function getHishob() {
+            return JSON.parse(localStorage.getItem('hishob_mandal') || '[]');
+        }
+
+        function setHishob(data) {
+            localStorage.setItem('hishob_mandal', JSON.stringify(data));
+        }
+
+        function generateReceipt() {
+            return 'VAR-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr + 'T00:00:00');
+            return d.toLocaleDateString('en-IN');
+        }
+
+        function escHtml(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML =
+                `<div class="alert-custom alert-${type}">${message}</div>`;
+            setTimeout(() => { container.innerHTML = ''; }, 5000);
+        }
+
+        // ============================================================
+        // DASHBOARD
+        // ============================================================
+
+        function refreshDashboard() {
+            const vargani = getVargani();
+            const hishob = getHishob();
+
+            const totalVargani = vargani.length;
+            const totalPledged = vargani.reduce((s, v) => s + parseFloat(v.amount || 0), 0);
+            const totalCollected = vargani.reduce((s, v) => s + parseFloat(v.paid_amount || 0), 0);
+            const pending = totalPledged - totalCollected;
+            const totalExpenses = hishob.reduce((s, h) => s + parseFloat(h.amount || 0), 0);
+            const balance = totalCollected - totalExpenses;
+
+            const statsHtml = `
+                <div class="stat-box"><div class="num">${totalVargani}</div><div class="label">${t('stat_total_vargani')}</div><div class="sub">₹${totalPledged.toFixed(2)}</div></div>
+                <div class="stat-box"><div class="num" style="color:#2e7d32;">₹${totalCollected.toFixed(2)}</div><div class="label">${t('stat_total_collected')}</div></div>
+                <div class="stat-box"><div class="num" style="color:#c62828;">₹${pending.toFixed(2)}</div><div class="label">${t('stat_pending')}</div></div>
+                <div class="stat-box"><div class="num" style="color:#d4a017;">₹${totalExpenses.toFixed(2)}</div><div class="label">${t('stat_total_expenses')}</div></div>
+                <div class="stat-box"><div class="num" style="color:${balance >= 0 ? '#2e7d32' : '#c62828'};">₹${balance.toFixed(2)}</div><div class="label">${t('stat_balance')}</div></div>
+            `;
+            document.getElementById('dashboardStats').innerHTML = statsHtml;
+
+            document.getElementById('dashTotalVargani').textContent = totalVargani;
+            document.getElementById('dashTotalCollected').textContent = totalCollected.toFixed(2);
+            document.getElementById('dashTotalExpenses').textContent = totalExpenses.toFixed(2);
+            document.getElementById('dashBalance').textContent = balance.toFixed(2);
+        }
+
+        // ============================================================
+        // VARGANI
+        // ============================================================
+
+        document.getElementById('varganiForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('vName').value.trim();
+            const mobile = document.getElementById('vMobile').value.trim();
+            const amount = parseFloat(document.getElementById('vAmount').value);
+            const address = document.getElementById('vAddress').value.trim();
+            const status = document.getElementById('vStatus').value;
+            const notes = document.getElementById('vNotes').value.trim();
+
+            if (!name || !amount) {
+                showAlert('varganiFormAlert', 'कृपया नाव आणि रक्कम भरा.', 'error');
+                return;
+            }
+
+            requirePassword(() => {
+                const vargani = getVargani();
+                const newEntry = {
+                    id: Date.now(),
+                    name,
+                    mobile,
+                    address,
+                    amount,
+                    payment_status: status,
+                    paid_amount: status === 'paid' ? amount : (status === 'partial' ? 0 : 0),
+                    payment_date: status === 'paid' ? new Date().toISOString().split('T')[0] : null,
+                    receipt_no: generateReceipt(),
+                    notes,
+                    created_at: new Date().toISOString()
+                };
+                vargani.push(newEntry);
+                setVargani(vargani);
+                showAlert('varganiFormAlert', `✅ वर्गणी जतन! पावती: ${newEntry.receipt_no}`, 'success');
+                document.getElementById('varganiForm').reset();
+                refreshDashboard();
+                renderVarganiList();
+            });
+        });
+
+        function renderVarganiList() {
+            const vargani = getVargani();
+            const container = document.getElementById('varganiListContainer');
+
+            if (vargani.length === 0) {
+                container.innerHTML =
+                    `<div class="empty-msg"><i class="bi bi-inbox"></i> अद्याप कोणतीही वर्गणी नाही.<br><small>उजवीकडील "नवीन वर्गणी" फॉर्म वापरा.</small></div>`;
+                return;
+            }
+
+            let html = `
+                <div class="table-wrapper">
+                    <table class="mgmt-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>${t('vargani_th_name')}</th>
+                                <th>${t('vargani_th_mobile')}</th>
+                                <th>${t('vargani_th_amount')}</th>
+                                <th>${t('vargani_th_paid')}</th>
+                                <th>${t('vargani_th_status')}</th>
+                                <th>${t('vargani_th_receipt')}</th>
+                                <th>${t('vargani_th_date')}</th>
+                                <th>${t('vargani_th_actions')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            let totalAmount = 0,
+                totalPaid = 0;
+            vargani.forEach((v, idx) => {
+                totalAmount += v.amount;
+                totalPaid += v.paid_amount || 0;
+                const statusClass = v.payment_status === 'paid' ? 'status-paid' : (v.payment_status === 'partial' ?
+                    'status-partial' : 'status-unpaid');
+                const statusLabel = v.payment_status === 'paid' ? t('vargani_status_paid') :
+                    (v.payment_status === 'partial' ? t('vargani_status_partial') : t('vargani_status_unpaid'));
+                html += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${escHtml(v.name)}</strong></td>
+                        <td>${escHtml(v.mobile || '-')}</td>
+                        <td>₹${v.amount.toFixed(2)}</td>
+                        <td>₹${(v.paid_amount || 0).toFixed(2)}</td>
+                        <td><span class="status-badge ${statusClass}">${statusLabel}</span></td>
+                        <td>${escHtml(v.receipt_no || '-')}</td>
+                        <td>${v.payment_date ? formatDate(v.payment_date) : '-'}</td>
+                        <td>
+                            ${v.payment_status !== 'paid' ? `<button class="btn-sm green" onclick="markPaid(${v.id})">✅ ${t('vargani_mark_paid')}</button>` : ''}
+                            <button class="btn-sm red" onclick="deleteVargani(${v.id})">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `
+                        <tr class="total-row">
+                            <td colspan="3" style="text-align:right;">${t('vargani_total')}</td>
+                            <td>₹${totalAmount.toFixed(2)}</td>
+                            <td>₹${totalPaid.toFixed(2)}</td>
+                            <td colspan="4"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function markPaid(id) {
+            requirePassword(() => {
+                let vargani = getVargani();
+                const idx = vargani.findIndex(v => v.id === id);
+                if (idx !== -1) {
+                    vargani[idx].payment_status = 'paid';
+                    vargani[idx].paid_amount = vargani[idx].amount;
+                    vargani[idx].payment_date = new Date().toISOString().split('T')[0];
+                    setVargani(vargani);
+                    renderVarganiList();
+                    refreshDashboard();
+                }
+            });
+        }
+
+        function deleteVargani(id) {
+            requirePassword(() => {
+                let vargani = getVargani().filter(v => v.id !== id);
+                setVargani(vargani);
+                renderVarganiList();
+                refreshDashboard();
+            });
+        }
+
+        // ============================================================
+        // HISHOB
+        // ============================================================
+
+        document.getElementById('hishobForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const description = document.getElementById('hDesc').value.trim();
+            const category = document.getElementById('hCategory').value;
+            const amount = parseFloat(document.getElementById('hAmount').value);
+            const expense_date = document.getElementById('hDate').value || new Date().toISOString().split('T')[0];
+            const paid_to = document.getElementById('hPaidTo').value.trim();
+            const receipt_no = document.getElementById('hReceipt').value.trim();
+            const notes = document.getElementById('hNotes').value.trim();
+
+            if (!description || !amount) {
+                showAlert('hishobFormAlert', 'कृपया वर्णन आणि रक्कम भरा.', 'error');
+                return;
+            }
+
+            requirePassword(() => {
+                const hishob = getHishob();
+                hishob.push({
+                    id: Date.now(),
+                    description,
+                    category,
+                    amount,
+                    expense_date,
+                    paid_to,
+                    receipt_no,
+                    notes,
+                    created_at: new Date().toISOString()
+                });
+                setHishob(hishob);
+                showAlert('hishobFormAlert', '✅ हिशोब जतन झाला!', 'success');
+                document.getElementById('hishobForm').reset();
+                refreshDashboard();
+                renderHishobList();
+            });
+        });
+
+        function renderHishobList() {
+            const hishob = getHishob();
+            const container = document.getElementById('hishobListContainer');
+
+            if (hishob.length === 0) {
+                container.innerHTML =
+                    `<div class="empty-msg"><i class="bi bi-inbox"></i> अद्याप कोणताही हिशोब नाही.<br><small>उजवीकडील "नवीन हिशोब" फॉर्म वापरा.</small></div>`;
+                return;
+            }
+
+            let html = `
+                <div class="table-wrapper">
+                    <table class="mgmt-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>${t('hishob_th_desc')}</th>
+                                <th>${t('hishob_th_category')}</th>
+                                <th>${t('hishob_th_amount')}</th>
+                                <th>${t('hishob_th_date')}</th>
+                                <th>${t('hishob_th_paid_to')}</th>
+                                <th>${t('hishob_th_receipt')}</th>
+                                <th>${t('hishob_th_actions')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            let total = 0;
+            hishob.forEach((h, idx) => {
+                total += h.amount;
+                html += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><strong>${escHtml(h.description)}</strong></td>
+                        <td>${escHtml(h.category || '-')}</td>
+                        <td>₹${h.amount.toFixed(2)}</td>
+                        <td>${formatDate(h.expense_date)}</td>
+                        <td>${escHtml(h.paid_to || '-')}</td>
+                        <td>${escHtml(h.receipt_no || '-')}</td>
+                        <td>
+                            <button class="btn-sm red" onclick="deleteHishob(${h.id})">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+            html += `
+                        <tr class="total-row">
+                            <td colspan="3" style="text-align:right;">${t('hishob_total')}</td>
+                            <td>₹${total.toFixed(2)}</td>
+                            <td colspan="4"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            `;
+            container.innerHTML = html;
+        }
+
+        function deleteHishob(id) {
+            requirePassword(() => {
+                let hishob = getHishob().filter(h => h.id !== id);
+                setHishob(hishob);
+                renderHishobList();
+                refreshDashboard();
+            });
+        }
+
+        // ============================================================
+        // EXPORT: VARGANI
+        // ============================================================
+
+        function getVarganiExportHTML() {
+            const vargani = getVargani();
+            if (!vargani.length) return '<div class="empty-msg">कोणतीही वर्गणी नाही.</div>';
+            let rows = '';
+            let totalAmt = 0,
+                totalPaid = 0;
+            vargani.forEach((v, i) => {
+                totalAmt += v.amount;
+                totalPaid += v.paid_amount || 0;
+                const st = v.payment_status === 'paid' ? 'भरले' : (v.payment_status === 'partial' ? 'अंशतः' :
+                    'बाकी');
+                rows += `<tr>
+                    <td>${i + 1}</td>
+                    <td>${escHtml(v.name)}</td>
+                    <td>${escHtml(v.mobile || '-')}</td>
+                    <td>₹${v.amount.toFixed(2)}</td>
+                    <td>₹${(v.paid_amount || 0).toFixed(2)}</td>
+                    <td>${st}</td>
+                    <td>${escHtml(v.receipt_no || '-')}</td>
+                    <td>${v.payment_date ? formatDate(v.payment_date) : '-'}</td>
+                </tr>`;
+            });
+            return `
+                <div class="export-header">📋 वर्गणी पावती — नवयुवक गणेश तरुण मंडळ, सांगोला</div>
+                <div class="export-sub">एकूण नोंदी: ${vargani.length} | निर्यात तारीख: ${new Date().toLocaleDateString('mr-IN')}</div>
+                <table class="mgmt-table">
+                    <thead><tr>
+                        <th>#</th><th>नाव</th><th>मोबाइल</th><th>रक्कम</th><th>भरले</th><th>स्थिती</th><th>पावती</th><th>तारीख</th>
+                    </tr></thead>
+                    <tbody>${rows}
+                        <tr class="total-row">
+                            <td colspan="3" style="text-align:right;">एकूण</td>
+                            <td>₹${totalAmt.toFixed(2)}</td>
+                            <td>₹${totalPaid.toFixed(2)}</td>
+                            <td colspan="3"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="export-footer">© नवयुवक गणेश तरुण मंडळ, सांगोला | ${new Date().toLocaleDateString('mr-IN')}</div>
+            `;
+        }
+
+        function exportVarganiPDF() {
+            const vargani = getVargani();
+            if (!vargani.length) { alert('PDF export साठी कोणतीही वर्गणी नाही.'); return; }
+            const container = document.createElement('div');
+            container.className = 'capture-area';
+            container.innerHTML = getVarganiExportHTML();
+            document.body.appendChild(container);
+            html2canvas(container, { scale: 2, useCORS: true, backgroundColor: '#ffffff' })
+                .then(canvas => {
+                    const imgData = canvas.toDataURL('image/png');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    const imgWidth = 210;
+                    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                    pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                    pdf.save('Vargani_Pavati_' + new Date().toISOString().split('T')[0] + '.pdf');
+                    document.body.removeChild(container);
+                }).catch(err => {
+                    alert('PDF तयार करताना त्रुटी: ' + err.message);
+                    document.body.removeChild(container);
+                });
+        }
+
+        function exportVarganiImage() {
+            const vargani = getVargani();
+            if (!vargani.length) { alert('Image export साठी कोणतीही वर्गणी नाही.'); return; }
+            const container = document.createElement('div');
+            container.className = 'capture-area';
+            container.innerHTML = getVarganiExportHTML();
+            document.body.appendChild(container);
+            html2canvas(container, { scale: 2, useCORS: true, backgroundColor: '#ffffff' })
+                .then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'Vargani_Pavati_' + new Date().toISOString().split('T')[0] + '.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    document.body.removeChild(container);
+                }).catch(err => {
+                    alert('Image तयार करताना त्रुटी: ' + err.message);
+                    document.body.removeChild(container);
+                });
+        }
+
+        // ============================================================
+        // EXPORT: HISHOB
+        // ============================================================
+
+        function getHishobExportHTML() {
+            const hishob = getHishob();
+            if (!hishob.length) return '<div class="empty-msg">कोणताही हिशोब नाही.</div>';
+            let rows = '';
+            let total = 0;
+            hishob.forEach((h, i) => {
+                total += h.amount;
+                rows += `<tr>
+                    <td>${i + 1}</td>
+                    <td>${escHtml(h.description)}</td>
+                    <td>${escHtml(h.category || '-')}</td>
+                    <td>₹${h.amount.toFixed(2)}</td>
+                    <td>${formatDate(h.expense_date)}</td>
+                    <td>${escHtml(h.paid_to || '-')}</td>
+                    <td>${escHtml(h.receipt_no || '-')}</td>
+                </tr>`;
+            });
+            return `
+                <div class="export-header">💰 हिशोब पावती — नवयुवक गणेश तरुण मंडळ, सांगोला</div>
+                <div class="export-sub">एकूण नोंदी: ${hishob.length} | निर्यात तारीख: ${new Date().toLocaleDateString('mr-IN')}</div>
+                <table class="mgmt-table">
+                    <thead><tr>
+                        <th>#</th><th>वर्णन</th><th>श्रेणी</th><th>रक्कम</th><th>तारीख</th><th>दिले / घेतले</th><th>पावती</th>
+                    </tr></thead>
+                    <tbody>${rows}
+                        <tr class="total-row">
+                            <td colspan="3" style="text-align:right;">एकूण</td>
+                            <td>₹${total.toFixed(2)}</td>
+                            <td colspan="3"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="export-footer">© नवयुवक गणेश तरुण मंडळ, सांगोला | ${new Date().toLocaleDateString('mr-IN')}</div>
+            `;
+        }
+
+        function exportHishobPDF() {
+            const hishob = getHishob();
+            if (!hishob.length) { alert('PDF export साठी कोणताही हिशोब नाही.'); return; }
+            const container = document.createElement('div');
+            container.className = 'capture-area';
+            container.innerHTML = getHishobExportHTML();
+            document.body.appendChild(container);
+            html2canvas(container, { scale: 2, useCORS: true, backgroundColor: '#ffffff' })
+                .then(canvas => {
+                    const imgData = canvas.toDataURL('image/png');
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    const imgWidth = 210;
+                    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                    pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                    pdf.save('Hishob_Pavati_' + new Date().toISOString().split('T')[0] + '.pdf');
+                    document.body.removeChild(container);
+                }).catch(err => {
+                    alert('PDF तयार करताना त्रुटी: ' + err.message);
+                    document.body.removeChild(container);
+                });
+        }
+
+        function exportHishobImage() {
+            const hishob = getHishob();
+            if (!hishob.length) { alert('Image export साठी कोणताही हिशोब नाही.'); return; }
+            const container = document.createElement('div');
+            container.className = 'capture-area';
+            container.innerHTML = getHishobExportHTML();
+            document.body.appendChild(container);
+            html2canvas(container, { scale: 2, useCORS: true, backgroundColor: '#ffffff' })
+                .then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'Hishob_Pavati_' + new Date().toISOString().split('T')[0] + '.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    document.body.removeChild(container);
+                }).catch(err => {
+                    alert('Image तयार करताना त्रुटी: ' + err.message);
+                    document.body.removeChild(container);
+                });
+        }
+
+        // ============================================================
+        // SCROLL ANIMATION
+        // ============================================================
+
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+
+        function checkVisibility() {
+            animateElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 80) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('load', checkVisibility);
+        window.addEventListener('scroll', checkVisibility);
+        window.addEventListener('resize', checkVisibility);
+
+        // ============================================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================================
+
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================================
+        // INIT
+        // ============================================================
+
+        setLanguage(currentLanguage);
+        refreshDashboard();
+        renderVarganiList();
+        renderHishobList();
+
+        console.log('🕉️ नवयुवक गणेश तरुण मंडळ, सांगोला');
+        console.log('🌐 भाषा: ' + (currentLanguage === 'mr' ? 'मराठी' : 'English'));
+        console.log('🔐 पासवर्ड संरक्षण सक्रिय (डीफॉल्ट: ganpati2026)');
+        console.log('💾 सर्व डेटा localStorage मध्ये साठवला जातो.');
+        console.log('✅ मोबाइलवर "मुख्यपृष्ठ" विभाग आता आपोआप लोड होतो.');
+        console.log('✅ सर्व विभाग, वर्गणी (जोडा/हटवा), हिशोब (जोडा/हटवा) पासवर्ड संरक्षित.');
+        console.log('✅ सर्व कार्ये मोबाइल-अनुकूल (responsive) आहेत.');
+    </script>
+
+</body>
+
+</html>
